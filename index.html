@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ashish Tiwary's AI engineering portfolio — AI platforms, generative AI, Python automation and DevOps.">
+  <title>Ashish Tiwary | AI Portfolio</title>
+  <style>
+    :root {
+      --bg: #f7f8fa; --surface: #fff; --ink: #172033; --muted: #647084;
+      --line: #e4e8ef; --accent: #3157d5; --accent-soft: #edf1ff;
+      --green: #147d55; --shadow: 0 12px 32px rgba(22,34,58,.06);
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+    a { color: inherit; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: 0 auto; }
+    header { background: rgba(255,255,255,.9); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; backdrop-filter: blur(12px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.03em; text-decoration: none; }
+    .brand span { color: var(--accent); }
+    nav { display: flex; gap: 24px; flex-wrap: wrap; }
+    nav a { color: var(--muted); font-size: 14px; font-weight: 650; text-decoration: none; }
+    nav a:hover, nav a:focus { color: var(--accent); }
+    .hero { padding: 72px 0 62px; }
+    .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) 300px; align-items: center; gap: 54px; }
+    .hero-photo { width: 100%; max-width: 300px; aspect-ratio: 4 / 5; object-fit: cover; object-position: center 24%; border-radius: 22px; border: 5px solid #fff; box-shadow: 0 18px 44px rgba(22,34,58,.14); }
+    .social-link { color: var(--accent); font-weight: 750; text-decoration: none; }
+    .social-link:hover { text-decoration: underline; }
+    .eyebrow { color: var(--accent); font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+    h1 { max-width: 800px; margin: 12px 0 16px; font-size: clamp(38px, 6vw, 64px); line-height: 1.06; letter-spacing: -.055em; }
+    .hero p { max-width: 720px; color: var(--muted); font-size: 18px; margin: 0; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; border-radius: 999px; padding: 11px 18px; font-weight: 750; font-size: 14px; text-decoration: none; border: 1px solid var(--line); background: var(--surface); }
+    .btn.primary { color: white; background: var(--accent); border-color: var(--accent); }
+    section { padding: 34px 0 52px; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 22px; }
+    h2 { margin: 0; font-size: clamp(26px, 3vw, 34px); letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); margin: 4px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-height: 260px; }
+    .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .number { color: #98a2b3; font-size: 13px; font-weight: 800; letter-spacing: .08em; }
+    .status { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 5px 10px; font-size: 11px; font-weight: 800; white-space: nowrap; }
+    .status.planned { background: #f1f3f6; color: #667085; }
+    .card h3 { margin: 18px 0 8px; font-size: 21px; letter-spacing: -.025em; }
+    .card p { color: var(--muted); margin: 0 0 18px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto; }
+    .tag { border: 1px solid var(--line); color: #475467; border-radius: 7px; padding: 4px 8px; font-size: 11px; font-weight: 700; }
+    .card-note { margin-top: 16px; padding-top: 13px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .two-col { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; }
+    .panel p { color: var(--muted); margin-top: 8px; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+    .skill-list span { background: #f0f3f8; padding: 7px 11px; border-radius: 8px; font-size: 13px; font-weight: 650; }
+    .contact { background: #172033; color: white; border-radius: 20px; padding: 34px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .contact p { color: #c4ccda; margin: 6px 0 0; }
+    .contact .btn { background: white; color: #172033; border-color: white; white-space: nowrap; }
+    footer { padding: 28px 0 36px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 720px) {
+      .nav { align-items: flex-start; flex-direction: column; padding: 15px 0; gap: 10px; }
+      nav { gap: 15px; }
+      .hero { padding: 48px 0 38px; }
+      .hero-layout { grid-template-columns: 1fr; gap: 28px; }
+      .hero-photo { max-width: 220px; grid-row: 1; }
+      .grid, .two-col { grid-template-columns: 1fr; }
+      .section-head { align-items: flex-start; flex-direction: column; }
+      .contact { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">Ashish Tiwary <span>| AI Portfolio</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="https://www.linkedin.com/in/ashish-kumar-tiwary-a4158945/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <div class="hero-layout">
+          <div>
+            <div class="eyebrow">AI Platform Engineering · Generative AI · Automation</div>
+            <h1>Building practical AI solutions for real-world engineering problems.</h1>
+            <p>
+              I’m Ashish Tiwary. This portfolio showcases hands-on work across Python,
+              AI applications, knowledge retrieval, cloud-native platforms and DevOps automation.
+            </p>
+            <div class="hero-actions">
+              <a class="btn primary" href="#projects">Explore projects ↓</a>
+              <a class="btn" href="#skills">Technical skills</a>
+              <a class="btn" href="https://www.linkedin.com/in/ashish-kumar-tiwary-a4158945/" target="_blank" rel="noopener">View LinkedIn ↗</a>
+            </div>
+          </div>
+          <img class="hero-photo" src="assets/ashish-headshot.jpg" alt="Ashish Tiwary — professional portrait">
+        </div>
+      </section>
+
+      <section id="projects">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Selected work</div>
+            <h2>Projects</h2>
+            <p>Applied AI projects, with implementation status shown transparently.</p>
+          </div>
+        </div>
+        <div class="grid">
+          <article class="card">
+            <div class="card-top"><span class="number">PROJECT 01</span><span class="status">In development</span></div>
+            <h3>Enterprise AI Knowledge Assistant</h3>
+            <p>A retrieval-augmented generation (RAG) application that lets users ask questions about technical documents and receive answers grounded in retrieved passages.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">OpenAI API</span><span class="tag">Qdrant</span><span class="tag">RAG</span></div>
+            <div class="card-note">Planned deliverables: document ingestion, semantic search, source references and cloud deployment.</div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="number">PROJECT 02</span><span class="status planned">Planned</span></div>
+            <h3>AI DevOps Incident Assistant</h3>
+            <p>An operational assistant that summarizes Kubernetes events and logs, helps investigate likely causes, and proposes human-reviewed remediation steps.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Kubernetes</span><span class="tag">LLM</span><span class="tag">Prometheus</span></div>
+            <div class="card-note">Planned deliverables: log analysis, incident summaries and guarded remediation recommendations.</div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="number">PROJECT 03</span><span class="status planned">Planned</span></div>
+            <h3>AI Workflow Automation Agent</h3>
+            <p>A tool-using agent that coordinates approved Python tasks and API workflows, with clear execution logs and human approval for sensitive actions.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">FastAPI</span><span class="tag">REST APIs</span></div>
+            <div class="card-note">Planned deliverables: agent workflow, tool integrations and audit-friendly execution.</div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="number">PROJECT 04</span><span class="status planned">Planned</span></div>
+            <h3>Secure File Operations</h3>
+            <p>A Python file-locking workflow using enterprise identity concepts, with AI-assisted explanations for troubleshooting and operational support.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Kerberos</span><span class="tag">Active Directory</span><span class="tag">Security</span></div>
+            <div class="card-note">Planned deliverables: secure authentication flow, audit trail and troubleshooting assistant.</div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="number">PROJECT 05</span><span class="status planned">Planned</span></div>
+            <h3>AI Financial Research Assistant</h3>
+            <p>A research tool for organizing public market information, summarizing company disclosures and presenting sourced analysis—not automated investment advice.</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">LLM</span><span class="tag">Data APIs</span></div>
+            <div class="card-note">Planned deliverables: sourced summaries, watchlists and transparent risk notes.</div>
+          </article>
+          <article class="card">
+            <div class="card-top"><span class="number">PROJECT 06</span><span class="status planned">Planned</span></div>
+            <h3>Cloud-Native AI Deployment Platform</h3>
+            <p>A repeatable deployment foundation for AI services, covering container builds, CI/CD, configuration, observability and platform operations.</p>
+            <div class="tags"><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Helm</span><span class="tag">Terraform</span><span class="tag">CI/CD</span></div>
+            <div class="card-note">Planned deliverables: deployment pipeline, monitoring and operational documentation.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills">
+        <div class="section-head"><div><div class="eyebrow">Technology</div><h2>Technical focus</h2></div></div>
+        <div class="panel">
+          <p>Core technologies and engineering areas targeted across the portfolio. Project-specific experience will be updated as each implementation is completed.</p>
+          <div class="skill-list">
+            <span>Python</span><span>FastAPI</span><span>LLMs</span><span>Prompt Engineering</span>
+            <span>RAG</span><span>Embeddings</span><span>Vector Databases</span><span>OpenAI API</span>
+            <span>Docker</span><span>Kubernetes</span><span>Helm</span><span>Terraform</span>
+            <span>GitHub Actions</span><span>Prometheus</span><span>Grafana</span><span>Cloud Platforms</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="about">
+        <div class="section-head"><div><div class="eyebrow">Background</div><h2>About this portfolio</h2></div></div>
+        <div class="two-col">
+          <div class="panel">
+            <h3>Engineering-first AI</h3>
+            <p>This portfolio focuses on building useful AI systems—not just experimenting with prompts. The emphasis is on APIs, retrieval, secure integrations, deployment, observability and maintainability.</p>
+            <p>Each project will include its problem statement, architecture, implementation notes, testing approach, limitations and deployment guide.</p>
+          </div>
+          <div class="panel">
+            <h3>What each project will demonstrate</h3>
+            <p>• A clearly defined engineering problem<br>• Reproducible source code<br>• Architecture and design decisions<br>• Testing and security considerations<br>• A working demo when available</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="contact">
+          <div><div class="eyebrow" style="color:#aebfff">Connect</div><h2>Let's build practical AI systems.</h2><p>Connect with me on LinkedIn to discuss AI platform engineering, Generative AI and automation.</p></div>
+          <a class="btn" href="https://www.linkedin.com/in/ashish-kumar-tiwary-a4158945/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap">© <span id="year"></span> Ashish Tiwary · AI Portfolio</div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

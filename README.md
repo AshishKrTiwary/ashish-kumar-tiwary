@@ -1,52 +1,27 @@
+# Ashish Tiwary | AI Portfolio
 
-# Hi, I'm Ashish Tiwary 👋
+A responsive, static portfolio website focused on AI Platform Engineering, Generative AI, Python automation and DevOps.
 
-### AI Platform Engineer | Generative AI | Python Automation | DevOps
+## Run locally
+Open `index.html` in a browser. No build step is required.
 
-I am focused on building practical AI-powered applications and cloud-native platforms, combining Python engineering, Generative AI, automation, and DevOps practices.
+## Deploy to GitHub Pages
+1. Create a GitHub repository (for example, `ashish-ai-portfolio`).
+2. Upload `index.html` and this README to the repository root.
+3. Open **Settings → Pages**.
+4. Under **Build and deployment**, choose **Deploy from a branch**.
+5. Select `main` and `/ (root)`, then save.
+6. Wait for GitHub Pages to publish the site.
 
-## 🎯 Current Focus
-
-- Building enterprise AI applications using Retrieval-Augmented Generation (RAG)
-- Developing Python-based automation and AI agents
-- Exploring LLM integration, vector databases, and AI application architectures
-- Learning cloud-native deployment with Docker and Kubernetes
-- Building CI/CD and infrastructure automation workflows
-
-## 🛠️ Technology Stack
-
-**Programming:** Python, REST APIs, FastAPI
-
-**Generative AI:** LLMs, RAG, embeddings, vector search
-
-**Cloud & DevOps:** AWS, Docker, Kubernetes, Helm, Terraform, CI/CD
-
-**Platforms & Tools:** Git, GitHub, Linux, Qdrant
-
-## 🚀 Featured Projects
-
-### Enterprise AI Knowledge Assistant
-An AI-powered knowledge assistant designed to retrieve information from documents and generate context-grounded answers.
-
-**Technologies:** Python, FastAPI, OpenAI API, Qdrant
-
-Status: In development
-
-### AI DevOps Incident Assistant
-A planned project exploring AI-assisted analysis of infrastructure and application incidents.
-
-Status: Planned
-
-### Python Automation Projects
-Practical automation utilities focused on operational efficiency and secure workflows.
-
-Status: Work in progress
-
-## 🌐 Connect With Me
-
+## Profile details included
+- Professional portrait: `assets/ashish-headshot.jpg` (cropped from the second photo you provided).
 - LinkedIn: https://www.linkedin.com/in/ashish-kumar-tiwary-a4158945/
-- Portfolio: https://YOUR_GITHUB_USERNAME.github.io/
 
----
+## Customize before publishing
+- Add your GitHub profile URL if you want it displayed.
+- Add a professional email address or contact form.
+- Replace project statuses as implementations are completed.
+- Add links to actual source repositories, demos and architecture diagrams.
+- Update skills to reflect technologies you have actually used.
 
-*Building practical solutions at the intersection of AI, automation, and cloud engineering.*
+Project statuses are intentionally marked as In development or Planned. Do not present planned projects as completed work.
